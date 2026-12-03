@@ -1,8 +1,11 @@
 # Hotel Reservation Management System (HRS)
 
 **CNS1001 Project 2 — Group 5**  
+
 **Application:** Universal Hotel Reservation Management System  
-**Language / GUI:** Python 3 / Tkinter (`ttk`)  
+
+**Language / GUI:** Python 3.14.7 / Tkinter (`ttk`)  
+
 **Storage:** Local JSON file
 
 ## Team
@@ -11,12 +14,15 @@
 - **Domanick McFarlane (2601597)** — Tkinter graphical interface, input validation, date picker and user interaction
 - **Tean Thomas (2602975)** — Occupancy and revenue reports, booking report and CSV exports; testing and diagrams
 
+## Problem Statement
 
-## Project Overview
+Small hotels need a consistent way to organize rooms, guests, staff access, and booking records. This demonstration shows how a local desktop application can centralize these tasks and reduce manual record lookup. Intended users are receptionists, managers, and housekeeping staff.
+
+## Program Description
 
 The Hotel Reservation Management System is a desktop application for managing hotel rooms, guests, staff accounts and reservations. It provides a login screen, role-based access, calendar-based booking dates, a dashboard with searchable-by-selection tables, room status changes, checkouts, cancellations, record removal and reports. It uses Python's standard library and Tkinter; no third-party packages are required.
 
-## Features
+## Program Features
 
 - **Initial room inventory:** On a fresh installation, the application creates 30 rooms (`R101`–`R130`): 25 **Available** and 5 **Under Maintenance**. There are 10 Single rooms at $100/night, 10 Double rooms at $150/night and 10 Suites at $250/night. These are sample rates, not a configurable currency setting.
 - **Account setup and login:** On first launch, users create a **Manager** account and then a **Receptionist** account. Passwords must have at least eight characters. The login form is centered, and pressing **Enter** submits it. There are no universal preset credentials.
@@ -27,6 +33,88 @@ The Hotel Reservation Management System is a desktop application for managing ho
 - **Staff account protection:** Only managers can remove staff. The signed-in manager cannot remove their own account, and the last manager account cannot be deleted.
 - **Readable interface:** Wider navigation sidebar, bold buttons and table text, a three-column dashboard action grid, and red **Remove** and **Cancel Booking** buttons with confirmation dialogs.
 - **Reports and exports:** Occupancy and booked-revenue summaries, an internal bookings report function, and CSV export functions.
+
+## Programming Concepts Used
+
+- **Functions:** `main()` launches the program; functions such as `add_guest()`, `create_booking()`, and `generate_occupancy_report()` separate responsibilities.
+- **Loops and conditionals:** Tkinter's event loop handles interaction; `for` loops process records and `if` statements enforce business rules.
+- **Data structures:** Four lists store dictionaries representing rooms, guests, staff, and bookings.
+- **Validation and exceptions:** Helper functions reject blank, invalid, or out-of-range values; `try/except` handlers show errors without closing normal forms.
+- **File handling:** JSON stores application state and CSV exports booking and occupancy reports.
+
+## Running the Application
+
+**Requirements:** Python 3.14.7 with Tkinter installed.
+
+No external Python packages are required.
+
+1. Extract the submission ZIP and open the `CNS1001_Project2_Group5_project_Code` folder. If continuing an existing installation, keep its `hotel_data.json` alongside the Python script.
+
+2. Open a terminal in the code folder and run:
+
+   ```bash
+   python CNS1001_Project2_Group5_project.py
+   ```
+
+3. On a fresh installation, create the Manager and Receptionist accounts when prompted.
+
+4. Click **OPEN**, sign in with the account you created, and use the dashboard.
+
+5. To add a booking, first register a guest if needed, then choose **Add Booking**, select the guest and room, and click the calendar controls for the dates.
+
+## Required Libraries
+
+The application imports only Python standard-library modules: `calendar` (date grids), `csv` (exports), `hashlib`, `hmac`, and `secrets` (password hashing and verification), `json` (saved records), `math` (finite-number checks), `os` and `sys` (file paths), `tempfile` (safer writes), `datetime` (booking dates), and `tkinter` (desktop interface). There are no third-party pip dependencies. Tkinter must be available in the installed Python distribution. An empty `requirements.txt` is not needed.
+
+## Sample Inputs and Expected Outputs (Illustrative — Not Test Evidence)
+
+| Action | Example input | Expected behavior |
+|---|---|---|
+| Add room | ID `R201`, Single, rate `100`, Available | Room appears in inventory |
+| Add guest | Name `Example Guest`, phone `5550100` | Guest is registered |
+| Invalid rate | `-1` | Error: nightly rate must be greater than zero |
+| Booking dates | Check-in `2026-12-10`, check-out `2026-12-12` | Two nights charged at the selected room's rate |
+
+## Manual Testing and Validation
+
+| Test case | Input | Expected output | Actual output | Result |
+|---|---|---|---|---|
+| Valid room | New unique room ID, positive rate | Room added | Room successfully added to inventory | Pass |
+| Invalid rate | `-100` | Error shown, room not added | Error displayed; room not added | Pass |
+| Duplicate ID | Existing room ID | Duplicate rejected | Duplicate room ID rejected | Pass |
+| Empty name | Blank guest name | Error shown |    Validation error displayed | Pass |
+| Invalid date order | Checkout before check-in | Booking rejected |    Invalid dates rejected; no booking created | Pass |
+| Valid booking | Existing guest, available room, valid dates | Booking created |   Reservation successfully created | Pass |
+
+**Evidence:** 
+
+![Valid Room](../CNS1001_Project2_Group5_project_Test_Images/image-1.png)
+
+![Invalid Rate](../CNS1001_Project2_Group5_project_Test_Images/image.png)
+
+![Duplicate ID](../CNS1001_Project2_Group5_project_Test_Images/image-2.png)
+
+![Empty Name](../CNS1001_Project2_Group5_project_Test_Images/image-3.png)
+
+![Invalid Date Order](../CNS1001_Project2_Group5_project_Test_Images/image-4.png)
+
+![Valid Booking](../CNS1001_Project2_Group5_project_Test_Images/image-5.png)
+
+## Challenges and Lessons Learned
+
+Group reflection to be completed. Describe our challenges, how they were addressed, and what we learned.
+
+## AI Assistance and References
+
+No AI was used for this project.
+
+## Declaration of Authorship
+
+We declare that this work is our own,that any AI assistance is full disclosed in this README, and that each of us can explain every part of the submitted code.
+
+## Member Contribution Report
+
+To be completed
 
 ## Data Model (Section 1 — Darien Henry)
 
@@ -86,85 +174,35 @@ The application uses Tkinter frames for the welcome, login and dashboard screens
 - `export_bookings_to_csv()` saves **`bookings_report.csv`**, with guest and room details, dates, total and booking status.
 - `export_occupancy_to_csv()` saves **`occupancy_report.csv`** when called programmatically. The dashboard's **Export CSV** button exports **bookings**, not occupancy.
 
-## Running the Application
-
-**Requirements:** Python 3 (record the exact interpreter version used for demonstration) with Tkinter installed and permission to write files in the application folder. No external Python packages are needed.
-
-1. Place `CNS1001_Project2_Group5_project.py` in a folder on your computer. If continuing an existing installation, keep its `hotel_data.json` alongside it.
-2. Open a terminal in that folder and run:
-
-   ```bash
-   python CNS1001_Project2_Group5_project.py
-   ```
-
-3. On a fresh installation, create the Manager and Receptionist accounts when prompted.
-4. Click **OPEN**, sign in with the account you created, and use the dashboard.
-5. To add a booking, first register a guest if needed, then choose **Add Booking**, select the guest and room, and click the calendar controls for the dates.
 
 ## File Structure
 
 ```text
-Hotel-Reservation-System/
-├── CNS1001_Project2_Group5_project.py  # Main application
-├── hotel_data.json                          # Generated/saved local data
-├── bookings_report.csv                      # Created after booking export
-└── CNS1001_Project2_Group5_README.md # Project documentation
+CNS1001_Project2_Group5/
+├── CNS1001_Project2_Group5_project_Code/
+│   ├── CNS1001_Project2_Group5_project.py
+│   ├── CNS1001_Project2_Group5_README.md
+│   └── CNS1001_Project2_Group5_requirements.txt
+├── CNS1001_Project2_Group5_project_Test_Images/
+│   ├── image.png
+│   ├── image-1.png
+│   ├── image-2.png
+│   ├── image-3.png
+│   ├── image-4.png
+│   └── image-5.png
+└── CNS1001_Project2_Group5_project_documents/
 ```
 
-`occupancy_report.csv` is created only when its export function is called. The JSON and CSV files are not required before the very first run.
+`hotel_data.json`, `bookings_report.csv`, and `occupancy_report.csv` are generated in the code folder as needed and are not required before the first run.
 
 ## Notes
 
 This is a **local, single-computer coursework application**, not a networked production hotel-management system. Each copy has its own dataset unless the JSON file is manually transferred.
 
 
-## Problem Statement
 
-Small hotels need a consistent way to organize rooms, guests, staff access, and booking records. This demonstration shows how a local desktop application can centralize these tasks and reduce manual record lookup. Intended users are receptionists, managers, and housekeeping staff.
+## GitHub Repository
 
-## Programming Concepts Used
+https://github.com/1donhxh/Hotel-Reservations
 
-- **Functions:** `main()` launches the program; functions such as `add_guest()`, `create_booking()`, and `generate_occupancy_report()` separate responsibilities.
-- **Loops and conditionals:** Tkinter's event loop handles interaction; `for` loops process records and `if` statements enforce business rules.
-- **Data structures:** Four lists store dictionaries representing rooms, guests, staff, and bookings.
-- **Validation and exceptions:** Helper functions reject blank, invalid, or out-of-range values; `try/except` handlers show errors without closing normal forms.
-- **File handling:** JSON stores application state and CSV exports booking and occupancy reports.
-
-## Required Libraries
-
-The application imports only Python standard-library modules: `calendar` (date grids), `csv` (exports), `hashlib`, `hmac`, and `secrets` (password hashing and verification), `json` (saved records), `math` (finite-number checks), `os` and `sys` (file paths), `tempfile` (safer writes), `datetime` (booking dates), and `tkinter` (desktop interface). There are no third-party pip dependencies. Tkinter must be available in the installed Python distribution. An empty `requirements.txt` is not needed.
-
-## Sample Inputs and Expected Outputs (Illustrative — Not Test Evidence)
-
-| Action | Example input | Expected behavior |
-|---|---|---|
-| Add room | ID `R201`, Single, rate `100`, Available | Room appears in inventory |
-| Add guest | Name `Example Guest`, phone `5550100` | Guest is registered |
-| Invalid rate | `-1` | Error: nightly rate must be greater than zero |
-| Booking dates | Check-in `2026-12-10`, check-out `2026-12-12` | Two nights charged at the selected room's rate |
-
-## Manual Testing and Validation
-
-
-| Test case | Input | Expected output | Actual output | Result |
-|---|---|---|---|---|
-| Valid room | New unique room ID, positive rate | Room added | Not tested | Working |
-| Invalid rate | `-100` | Error shown, room not added | Not tested | Working |
-| Duplicate ID | Existing room ID | Duplicate rejected | Not tested | Working |
-| Empty name | Blank guest name | Error shown | Not tested | Working |
-| Invalid date order | Checkout before check-in | Booking rejected | Not tested | Working |
-| Valid booking | Existing guest, available room, valid dates | Booking created | Not tested | Working |
-
-**Evidence:** 
-![Valid Room](image-1.png)
-![Invalid Rate](image.png)
-![Duplicate ID](image-2.png)
-![Empty name](image-3.png)
-![Invalid Date Order](image-4.png)
-![Valid booking](image-5.png)
-
-
-## Challenges and Lessons Learned (Student Reflection Required)
-
-we should describe one or two challenges actually encountered, how we addressed them, and what we learned. 
 
