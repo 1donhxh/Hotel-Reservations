@@ -646,10 +646,10 @@ class WelcomeFrame(tk.Frame):
         tk.Label(self, text="Universal Hotel\nReservation Management System",
                  font=("Arial", 27, "bold"), bg=BG).pack(expand=True)
         ttk.Button(self, text="OPEN", style="btn_style.TButton",
-                   command=lambda: controller.show_frame("HomeFrame")).pack(pady=30)
+                   command=lambda: controller.show_frame("LoginFrame")).pack(pady=30)
 
 
-class HomeFrame(tk.Frame):
+class LoginFrame(tk.Frame):
     def __init__(self, parent, controller):
         super().__init__(parent, bg=BG)
         self.controller = controller
@@ -797,8 +797,8 @@ class MainFrame(tk.Frame):
 
     def logout(self):
         self.controller.current_staff = None
-        self.controller.frames["HomeFrame"].username.delete(0, "end")
-        self.controller.frames["HomeFrame"].password.delete(0, "end")
+        self.controller.frames["LoginFrame"].username.delete(0, "end")
+        self.controller.frames["LoginFrame"].password.delete(0, "end")
         self.controller.show_frame("WelcomeFrame")
 
     def refresh_permissions(self):
@@ -1170,7 +1170,7 @@ class HotelApp(tk.Tk):
         self.rowconfigure(0, weight=1)
         self.columnconfigure(0, weight=1)
         self.frames = {}
-        for screen in (WelcomeFrame, HomeFrame, MainFrame):
+        for screen in (WelcomeFrame, LoginFrame, MainFrame):
             frame = screen(self, self)
             self.frames[screen.__name__] = frame
             frame.grid(row=0, column=0, sticky="nsew")
@@ -1209,7 +1209,7 @@ class HotelApp(tk.Tk):
             frame.refresh_permissions()
             frame.show_reservations() if self.current_staff.get("role") != "Housekeeping" else frame.show_rooms()
         frame.tkraise()
-        if screen_name == "HomeFrame":
+        if screen_name == "LoginFrame":
             frame.username.focus_set()
 
 # SECTION 3 — REPORTS & CSV EXPORT (Tean Thomas)
