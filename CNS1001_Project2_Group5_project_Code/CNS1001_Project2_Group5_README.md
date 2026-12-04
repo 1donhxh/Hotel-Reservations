@@ -102,7 +102,7 @@ The application imports only Python standard-library modules: `calendar` (date g
 
 ## Challenges and Lessons Learned
 
-Group reflection to be completed. Describe our challenges, how they were addressed, and what we learned.
+We learned from this project that building a functional programme is only half the battle. The hard part is dealing with the edge cases, making sure data integrity is not compromised, and building the code in a way that can work well as a team. Going forward we will continue to focus on version control best practices and defensive programming.
 
 ## AI Assistance and References
 
@@ -114,7 +114,13 @@ We declare that this work is our own,that any AI assistance is full disclosed in
 
 ## Member Contribution Report
 
-To be completed
+**Darien Henry:** Designed the core data structures (lists of dictionaries), implemented the JSON file persistence logic (load_data, save_data), and built the booking engine (create_booking, check_out, cancel_booking). He also developed the backend validation logic for room availability, date ranges, and strict record removal safeguards (protecting the last manager and archiving historical data).
+
+**Domanick McFarlane:** Designed the Tkinter graphical interface (WelcomeFrame, HomeFrame, MainFrame), including the custom calendar picker and the dynamic table views. He built the GUI validation wrappers to catch data errors, configured the role-based button permissions, and implemented the UX styling (including the red Danger buttons for destructive actions).
+
+**Tean Thomas:** Developed the reporting logic (generate_occupancy_report, generate_revenue_report) and the CSV export functions (export_bookings_to_csv, export_occupancy_to_csv). He was also responsible for assembling the manual testing evidence, finalizing the README documentation, and organizing the project's visual design (flowcharts and IPO charts).
+
+Shared: All three members contributed to the GitHub repository via regular commits, cross-reviewed each other's code, and shared responsibility for manual testing and the final presentation.
 
 ## Data Model (Section 1 — Darien Henry)
 
