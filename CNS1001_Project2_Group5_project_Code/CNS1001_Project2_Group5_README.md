@@ -106,7 +106,15 @@ We learned from this project that building a functional programme is only half t
 
 ## AI Assistance and References
 
-No AI was used for this project.
+Domanick Mcfarlane - Section 2 GUI and Validation
+AI Model Used- Google Gemini 4 series
+Kind of questions asked - Brainstorming: Explaining python concepts and assisting with
+debugging and structuring.
+Checked answers through testing
+
+References Used by Domanick Mcfarlane
+Google - https://share.google/aimode/PnaFkGPNwwdBAbIOc
+Youtube - https://youtu.be/TuLxsvK4svQ?si=hHbR8htqYrQkcsHM
 
 ## Declaration of Authorship
 
@@ -116,7 +124,7 @@ We declare that this work is our own,that any AI assistance is full disclosed in
 
 **Darien Henry:** Designed the core data structures (lists of dictionaries), implemented the JSON file persistence logic (load_data, save_data), and built the booking engine (create_booking, check_out, cancel_booking). He also developed the backend validation logic for room availability, date ranges, and strict record removal safeguards (protecting the last manager and archiving historical data).
 
-**Domanick McFarlane:** Designed the Tkinter graphical interface (WelcomeFrame, HomeFrame, MainFrame), including the custom calendar picker and the dynamic table views. He built the GUI validation wrappers to catch data errors, configured the role-based button permissions, and implemented the UX styling (including the red Danger buttons for destructive actions).
+**Domanick McFarlane:** Designed the Tkinter graphical interface (WelcomeFrame, LoginFrame, MainFrame), including the custom calendar picker and the dynamic table views. He built the GUI validation wrappers to catch data errors, configured the role-based button permissions, and implemented the UX styling (including the red Danger buttons for destructive actions).
 
 **Tean Thomas:** Developed the reporting logic (generate_occupancy_report, generate_revenue_report) and the CSV export functions (export_bookings_to_csv, export_occupancy_to_csv). He was also responsible for assembling the manual testing evidence, finalizing the README documentation, and organizing the project's visual design (flowcharts and IPO charts).
 
